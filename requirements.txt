@@ -1,0 +1,29 @@
+# Environnement : Python 3.10, Pop!_OS, GPU NVIDIA RTX A2000 8 Go.
+# torch : build CUDA 13.0 (2.14.1+cu130). Installer d'abord :
+#   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
+# (adapter l'URL à la version de CUDA de la machine), puis :
+#   pip install -r requirements.txt
+# Outil système requis en plus : ffmpeg (testé avec 4.4.2).
+
+torch==2.14.1
+transformers==5.20.2
+accelerate==1.15.0
+huggingface_hub==2.7.0
+tokenizers==0.23.3
+safetensors==0.8.0
+sentencepiece==0.2.3
+
+jiwer==4.0.0
+sacrebleu==2.6.0
+
+numpy==2.2.6
+pandas==2.3.3
+matplotlib==3.10.9
+soundfile==0.14.0
+tqdm==4.70.1
+
+yt-dlp==2026.10.21
+
+jupyterlab==4.6.7
+ipykernel==7.3.0
+nbformat==5.11.1

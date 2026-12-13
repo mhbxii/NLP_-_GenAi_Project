@@ -1,0 +1,11 @@
+.venv/
+models/
+data/
+__pycache__/
+.ipynb_checkpoints/
+*.pt
+*.safetensors
+*.wav
+*.mp3
+*.mp4
+results/*.csv

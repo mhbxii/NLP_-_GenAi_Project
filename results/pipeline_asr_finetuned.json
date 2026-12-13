@@ -1,0 +1,31 @@
+{
+  "asr_tag": "asr_finetuned",
+  "nllb": "facebook/nllb-200-distilled-600M",
+  "beams": 4,
+  "dev": {
+    "pipeline": {
+      "n": 730,
+      "bleu": 7.886300888506561,
+      "chrf": 33.54936214546533
+    },
+    "nllb_on_gold_transcription": {
+      "n": 730,
+      "bleu": 10.467031689642257,
+      "chrf": 37.86780467894628
+    },
+    "seconds": 227.4
+  },
+  "test": {
+    "pipeline": {
+      "n": 841,
+      "bleu": 8.522002430775501,
+      "chrf": 34.59717785711167
+    },
+    "nllb_on_gold_transcription": {
+      "n": 841,
+      "bleu": 12.036003591230587,
+      "chrf": 39.79876410745407
+    },
+    "seconds": 221.3
+  }
+}
