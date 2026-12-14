@@ -38,6 +38,7 @@ PROJECT/
 │   ├── train_whisper.py                     # fine-tuning Whisper (--task asr | st)
 │   ├── eval_whisper.py                      # évaluation Whisper (--task asr | st)
 │   └── pipeline_nllb.py                     # pipeline ASR → NLLB
+├── DataSrc/Hugginface/                      # fichiers sources du corpus (HuggingFace)
 ├── data/manifests/                          # listes de segments train / dev / test (CSV)
 ├── results/                                 # métriques (JSON) et prédictions (CSV)
 ├── models/                                  # poids des modèles (non fournis, voir plus bas)
@@ -63,6 +64,12 @@ python -m ipykernel install --user --name tedxtn   # noyau Jupyter utilisé par 
 
 Toutes les commandes se lancent **depuis la racine du projet**.
 
+### 0. Fichiers sources du corpus
+
+Les scripts lisent les fichiers du corpus dans `DataSrc/Hugginface/` (`train.csv`, `dev.csv`, `test.csv`, `*.en.csv`, `TEDxTN_URLS.txt`). Ils sont inclus dans l'archive ZIP de rendu. Sinon, les télécharger depuis HuggingFace (commande `hf` de huggingface_hub) :
+
+    hf download fbougares/TEDxTN --repo-type dataset --local-dir DataSrc/Hugginface
+
 ### 1. Données (une seule fois)
 
 ```bash
@@ -75,7 +82,7 @@ Les vidéos en ligne peuvent changer ou disparaître : le jeu exact dépend de l
 ### 2. ASR (notebook 01)
 
 ```bash
-python scripts/eval_whisper.py --task asr --tag asr_zeroshot
+python scripts/eval_whisper.py --task asr --tag asr_whisper-small
 python scripts/train_whisper.py --task asr --epochs 4            # ≈ 2,7 h
 python scripts/eval_whisper.py --task asr --model models/asr_small/best --tag asr_finetuned --beams 5
 ```
